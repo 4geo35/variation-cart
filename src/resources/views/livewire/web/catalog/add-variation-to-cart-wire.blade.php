@@ -19,7 +19,7 @@
                             wire:click="decreaseQuantity" wire:loading.attr="disabled" wire:loading.class="cursor-default">
                         <x-vc::ico.minus />
                     </button>
-                    <div class="mx-2.5">В корзине ({{ $quantity }})</div>
+                    <div class="mx-1.5 lg:mx-2.5">В корзине ({{ $quantity }})</div>
                     <button type="button" class="cursor-pointer text-primary hover:text-primary-hover"
                             wire:click="increaseQuantity" wire:loading.attr="disabled" wire:loading.class="cursor-default">
                         <x-vc::ico.plus />

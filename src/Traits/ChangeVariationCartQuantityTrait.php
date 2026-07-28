@@ -3,6 +3,7 @@
 namespace GIS\VariationCart\Traits;
 
 use GIS\VariationCart\Facades\CartActions;
+use Livewire\Attributes\On;
 
 trait ChangeVariationCartQuantityTrait
 {
@@ -36,5 +37,14 @@ trait ChangeVariationCartQuantityTrait
         $this->quantity = $cart->lastQuantity ?? 0;
         $this->dispatch("change-cart");
         $this->dispatch("change-variation-quantity", $this->variationId, $this->product->id, $this->quantity);
+    }
+
+    #[On("change-variation-quantity")]
+    public function changeQuantity(int $variationId, int $productId, int $quantity): void
+    {
+        if ($this->product->id != $productId) { return; }
+        if ($this->variationId != $variationId) { return; }
+        if ($this->quantity == $quantity) { return; }
+        $this->quantity = $quantity;
     }
 }
