@@ -6,13 +6,18 @@ return [
     "showDiscount" => true,
     "expiredDays" => 30,
 
-    // Web
-    "customCartWebController" => null,
     "useBreadcrumbs" => true,
     "useH1" => true,
     "cartPageTitle" => "Корзина",
     "checkoutPageTitle" => "Оформление заказа",
     "checkoutCartHasBeenChangedMessage" => "Корзина была изменена",
+
+    // Models
+    "customCartModel" => null,
+    "customCartObserver" => null,
+
+    // Controllers
+    "customCartWebController" => null,
 
     // Listeners
     "customRemoveDeletedVariationFromCartsListener" => null,
@@ -20,12 +25,10 @@ return [
     "customUpdateCartTotalOnVariationPriceChangedListener" => null,
     "customCheckVariationMinimalQuantityInCartsListener" => null,
 
-    // Admin
-    "customCartModel" => null,
+    // Facades
     "customCartActionsManager" => null,
-    "customCartObserver" => null,
 
-    // Components
+    // Wire Components
     "customAddVariationToCartComponent" => null,
     "customCartIcoComponent" => null,
     "customCartListComponent" => null,
