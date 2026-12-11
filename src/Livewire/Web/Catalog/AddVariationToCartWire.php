@@ -38,9 +38,9 @@ class AddVariationToCartWire extends Component
     public function setVariation(int $variationId, int $productId): void
     {
         if ($this->product->id !== $productId) { return; }
-        $this->reset("quantity", "variationId");
         $this->variation = $this->variations->find($variationId);
         if (! $this->variation) { return; }
+        $this->reset("quantity", "variationId");
         $this->variationId = $variationId;
         $this->quantity = CartActions::getCartItemQuantity($variationId);
     }
