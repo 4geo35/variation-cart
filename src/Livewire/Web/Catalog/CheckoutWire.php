@@ -2,6 +2,7 @@
 
 namespace GIS\VariationCart\Livewire\Web\Catalog;
 
+use GIS\ProductVariation\Events\CreateNewOrderEvent;
 use GIS\ProductVariation\Facades\OrderActions;
 use GIS\ProductVariation\Interfaces\OrderInterface;
 use GIS\ProductVariation\Interfaces\ProductVariationInterface;
@@ -80,6 +81,7 @@ class CheckoutWire extends Component
                 ]
             ]);
         }
+        CreateNewOrderEvent::dispatch($order);
         $this->resetFields();
         CartActions::clearCart();
         session()->flash("checkoutCart-success", "Ваш заказ № {$order->number} оформлен");
